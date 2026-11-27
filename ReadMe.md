@@ -10,6 +10,9 @@ The self-contained package is for Linux x64 desktops running systemd. It include
 2. Extract the archive into a folder.
 3. Open the folder and double-click `SysDPilot`, or run `./SysDPilot` from a terminal in that folder.
 
+
+![SysDPilot](SysDPilot.jpg)
+
 ## Service scopes
 
 - **System** shows machine-wide services, such as `NetworkManager.service`.
