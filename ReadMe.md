@@ -2,6 +2,14 @@
 
 SysDPilot is an open-source Linux desktop app for inspecting and managing systemd services.
 
+## Installation
+
+The self-contained package is for Linux x64 desktops running systemd. It includes the .NET runtime.
+
+1. Download the Linux x64 `.tar.gz` archive from [GitHub Releases](https://github.com/tbebekis/SysDPilot/releases).
+2. Extract the archive into a folder.
+3. Open the folder and double-click `SysDPilot`, or run `./SysDPilot` from a terminal in that folder.
+
 ## Service scopes
 
 - **System** shows machine-wide services, such as `NetworkManager.service`.
@@ -29,3 +37,9 @@ Select a service to use the action buttons above the list. Hover over a button t
 - **Enable** and **Disable** change automatic activation settings. The running state is managed separately.
 
 System actions may require authorization through polkit. SysDPilot reloads the list after an action and records the result in the activity log.
+
+If an action fails, expand **Service log** in the error dialog to see recent journal entries for that service, when available.
+
+## Credits
+
+SysDPilot's desktop interface is built with [Avalonia UI](https://avaloniaui.net/).
