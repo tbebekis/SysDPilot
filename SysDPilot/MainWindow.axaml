@@ -1,0 +1,101 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:SysDPilot"
+        xmlns:styling="using:Avalonia.Styling"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SysDPilot.MainWindow"
+        Width="1050" Height="780" MinWidth="700" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Title="SysDPilot">
+    <Window.Resources>
+        <MenuFlyout x:Key="ThemeMenu" Placement="RightEdgeAlignedBottom">
+            <MenuItem Header="System" ToggleType="Radio" GroupName="Theme" Tag="{x:Static styling:ThemeVariant.Default}" />
+            <MenuItem Header="Light" ToggleType="Radio" GroupName="Theme" Tag="{x:Static styling:ThemeVariant.Light}" />
+            <MenuItem Header="Dark" ToggleType="Radio" GroupName="Theme" Tag="{x:Static styling:ThemeVariant.Dark}" />
+            <MenuItem Header="Orange" ToggleType="Radio" GroupName="Theme" Tag="{x:Static local:App.OrangeTheme}" />
+            <MenuItem Header="Ocean" ToggleType="Radio" GroupName="Theme" Tag="{x:Static local:App.OceanTheme}" />
+        </MenuFlyout>
+    </Window.Resources>
+    <DockPanel>
+        <Border Name="StatusBar" DockPanel.Dock="Bottom" Classes="ShellBar" BorderThickness="0,1,0,0">
+            <TextBlock Name="lblStatus" Text="Ready" />
+        </Border>
+
+        <Grid ColumnDefinitions="Auto,*">
+            <Border Classes="SideBar">
+                <DockPanel>
+                    <Button Name="btnAbout" DockPanel.Dock="Bottom" Classes="SideBarButton GlyphButton" Content="ℹ️"
+                            ToolTip.Tip="About SysDPilot" AutomationProperties.Name="About SysDPilot" />
+                    <Button Name="btnTheme" DockPanel.Dock="Bottom" Classes="SideBarButton GlyphButton" Content="🎨"
+                            ToolTip.Tip="Change theme" AutomationProperties.Name="Change theme" />
+                    <StackPanel Spacing="4">
+                        <Button Name="btnRefreshServices" Classes="SideBarButton GlyphButton" Content="🔃"
+                                ToolTip.Tip="Refresh services" AutomationProperties.Name="Refresh services" />
+                        <Separator />
+                        <Button Name="btnToggleLog" Classes="SideBarButton GlyphButton" Content="📋"
+                                ToolTip.Tip="Toggle activity log" AutomationProperties.Name="Toggle activity log" />
+                        <Button Name="btnClearLog" Classes="SideBarButton GlyphButton" Content="🗑️"
+                                ToolTip.Tip="Clear activity log" AutomationProperties.Name="Clear activity log" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid Name="pnlContent" Grid.Column="1" RowDefinitions="*,Auto,150">
+                <Border Padding="16">
+                    <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="8">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <ComboBox Name="cboServiceScope" SelectedIndex="0" AutomationProperties.Name="Service scope">
+                                <ComboBoxItem Content="System" />
+                                <ComboBoxItem Content="User" />
+                            </ComboBox>
+                            <TextBox Name="edtServiceSearch" Grid.Column="1" PlaceholderText="Search services"
+                                     AutomationProperties.Name="Search services" />
+                        </Grid>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="16">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <Button Name="btnStartService" Tag="{x:Static local:ServiceAction.Start}" Classes="GlyphButton" Content="▶️" ToolTip.Tip="Start service" AutomationProperties.Name="Start service" />
+                                <Button Name="btnStopService" Tag="{x:Static local:ServiceAction.Stop}" Classes="GlyphButton" Content="⏹️" ToolTip.Tip="Stop service" AutomationProperties.Name="Stop service" />
+                                <Button Name="btnRestartService" Tag="{x:Static local:ServiceAction.Restart}" Classes="GlyphButton" Content="🔄" ToolTip.Tip="Restart service" AutomationProperties.Name="Restart service" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <Button Name="btnEnableService" Tag="{x:Static local:ServiceAction.Enable}" Classes="GlyphButton" Content="✅" ToolTip.Tip="Enable service" AutomationProperties.Name="Enable service" />
+                                <Button Name="btnDisableService" Tag="{x:Static local:ServiceAction.Disable}" Classes="GlyphButton" Content="🚫" ToolTip.Tip="Disable service" AutomationProperties.Name="Disable service" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Grid Grid.Row="2" ColumnDefinitions="2*,*,*,3*" Classes="ServiceListHeader">
+                            <TextBlock Text="Service" />
+                            <TextBlock Grid.Column="1" Text="Runtime" />
+                            <TextBlock Grid.Column="2" Text="Enablement" />
+                            <TextBlock Grid.Column="3" Text="Description" />
+                        </Grid>
+                        <ListBox Name="lboServices" Grid.Row="3" Classes="ServiceList" AutomationProperties.Name="Services">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="local:ServiceInfo">
+                                    <Border Classes="ServiceRowDivider">
+                                        <Grid ColumnDefinitions="2*,*,*,3*" Classes="ServiceListRow">
+                                            <TextBlock Text="{Binding Name}" ToolTip.Tip="{Binding Name}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding RuntimeState}"
+                                                       Classes.RuntimeActive="{Binding IsActive}"
+                                                       Classes.RuntimeInactive="{Binding IsInactiveOrFailed}" />
+                                            <TextBlock Grid.Column="2" Text="{Binding EnablementState}" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Description}" ToolTip.Tip="{Binding Description}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+                <GridSplitter Name="LogSplitter" Grid.Row="1" Height="5" ResizeDirection="Rows"
+                              ResizeBehavior="PreviousAndNext" />
+                <Border Name="pnlLog" Grid.Row="2" Margin="8,0,8,8">
+                    <TextBox Name="edtLog" Classes="ActivityLog" IsReadOnly="True"
+                             AcceptsReturn="True" TextWrapping="Wrap"
+                             AutomationProperties.Name="Activity log" />
+                </Border>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

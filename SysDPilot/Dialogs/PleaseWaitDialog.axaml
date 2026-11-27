@@ -1,0 +1,10 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SysDPilot.PleaseWaitDialog"
+        Title="Please wait" Width="360" SizeToContent="Height"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+    <StackPanel Classes="DialogBody">
+        <TextBlock Name="lblMessage" TextWrapping="Wrap" />
+        <ProgressBar IsIndeterminate="True" AutomationProperties.Name="Operation in progress" />
+    </StackPanel>
+</Window>

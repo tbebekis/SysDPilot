@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SysDPilot.AboutDialog"
+        Title="About SysDPilot" Width="680" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" CanResize="False">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Classes="ShellBar AboutHeader">
+            <TextBlock Classes="SectionTitle" Text="About SysDPilot" />
+        </Border>
+
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="24" Margin="24">
+            <Border Classes="AboutArtwork">
+                <Image Source="avares://SysDPilot/SysDPilot.jpg" Stretch="Uniform" />
+            </Border>
+            <StackPanel Grid.Column="1" Classes="AboutDetails">
+                <TextBlock Classes="AboutTitle" Text="SysDPilot" />
+                <TextBlock Text="A Linux desktop app for inspecting and managing systemd services."
+                           TextWrapping="Wrap" />
+                <Border Classes="AboutMetadata">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                        <StackPanel>
+                            <TextBlock Classes="AboutMetadataLabel" Text="Version" />
+                            <TextBlock Name="lblVersion" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Classes="AboutMetadataLabel" Text="Runtime" />
+                            <TextBlock Name="lblRuntime" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Classes="AboutMetadataLabel" Text="Desktop UI" />
+                            <TextBlock Name="lblDesktopUi" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <TextBlock Text="© 2026 Theodoros Bebekis · MIT License" TextWrapping="Wrap" />
+                <HyperlinkButton Content="SysDPilot on GitHub" NavigateUri="https://github.com/tbebekis/SysDPilot" />
+                <StackPanel Classes="DialogButtons">
+                    <Button Name="btnCopySystemInfo" Content="Copy system info" />
+                    <Button Name="btnClose" Content="Close" IsDefault="True" IsCancel="True" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

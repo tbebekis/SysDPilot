@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SysDPilot.MessageBox"
+        Width="440" MaxHeight="480" SizeToContent="Height"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+    <DockPanel Classes="DialogContent">
+        <StackPanel DockPanel.Dock="Bottom" Classes="DialogButtons">
+            <Button Name="btnAccept" />
+            <Button Name="btnDecline" Content="No" />
+        </StackPanel>
+        <Expander Name="expServiceLog" DockPanel.Dock="Bottom" Header="Service log" IsVisible="False">
+            <TextBox Name="edtDetails" Classes="ActivityLog DialogDetails" IsReadOnly="True"
+                     AcceptsReturn="True" TextWrapping="Wrap" AutomationProperties.Name="Service log" />
+        </Expander>
+        <ScrollViewer>
+            <SelectableTextBlock Name="lblMessage" TextWrapping="Wrap" />
+        </ScrollViewer>
+    </DockPanel>
+</Window>

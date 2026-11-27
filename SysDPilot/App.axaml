@@ -1,0 +1,143 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:SysDPilot"
+             x:Class="SysDPilot.App"
+             RequestedThemeVariant="Dark">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="RuntimeActiveBrush" Color="#136335" />
+                    <SolidColorBrush x:Key="RuntimeInactiveBrush" Color="#972833" />
+                    <SolidColorBrush x:Key="ShellChromeBrush" Color="#EDF1F5" />
+                    <SolidColorBrush x:Key="ShellBorderBrush" Color="#CFD7DF" />
+                    <SolidColorBrush x:Key="SectionTitleBrush" Color="#243447" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="RuntimeActiveBrush" Color="#9AF0B3" />
+                    <SolidColorBrush x:Key="RuntimeInactiveBrush" Color="#FFB2B7" />
+                    <SolidColorBrush x:Key="ShellChromeBrush" Color="#22272E" />
+                    <SolidColorBrush x:Key="ShellBorderBrush" Color="#3A424C" />
+                    <SolidColorBrush x:Key="SectionTitleBrush" Color="#E6EDF3" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="{x:Static local:App.OrangeTheme}">
+                    <SolidColorBrush x:Key="ShellChromeBrush" Color="#38251C" />
+                    <SolidColorBrush x:Key="ShellBorderBrush" Color="#78513A" />
+                    <SolidColorBrush x:Key="SectionTitleBrush" Color="#FFB575" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="{x:Static local:App.OceanTheme}">
+                    <SolidColorBrush x:Key="ShellChromeBrush" Color="#142C3D" />
+                    <SolidColorBrush x:Key="ShellBorderBrush" Color="#365E73" />
+                    <SolidColorBrush x:Key="SectionTitleBrush" Color="#86DCEF" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+        <Style Selector="Border.ShellBar">
+            <Setter Property="Background" Value="{DynamicResource ShellChromeBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellBorderBrush}" />
+            <Setter Property="Padding" Value="10,5" />
+        </Style>
+        <Style Selector="Border.SideBar">
+            <Setter Property="Width" Value="45" />
+            <Setter Property="Background" Value="{DynamicResource ShellChromeBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellBorderBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,1,0" />
+            <Setter Property="Padding" Value="3" />
+        </Style>
+        <Style Selector="Button.SideBarButton">
+            <Setter Property="Width" Value="38" />
+            <Setter Property="Height" Value="38" />
+        </Style>
+        <Style Selector="Button.GlyphButton">
+            <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.SectionTitle">
+            <Setter Property="Foreground" Value="{DynamicResource SectionTitleBrush}" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBox.ActivityLog">
+            <Setter Property="FontFamily" Value="DejaVu Sans Mono, Liberation Mono, monospace" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+        <Style Selector="StackPanel.DialogBody">
+            <Setter Property="Margin" Value="16" />
+            <Setter Property="Spacing" Value="12" />
+        </Style>
+        <Style Selector="DockPanel.DialogContent">
+            <Setter Property="Margin" Value="16" />
+        </Style>
+        <Style Selector="DockPanel.DialogContent > StackPanel.DialogButtons">
+            <Setter Property="Margin" Value="0,12,0,0" />
+        </Style>
+        <Style Selector="StackPanel.DialogButtons">
+            <Setter Property="Orientation" Value="Horizontal" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Spacing" Value="8" />
+        </Style>
+        <Style Selector="Grid.ServiceListHeader">
+            <Setter Property="Margin" Value="8,0" />
+        </Style>
+        <Style Selector="Grid.ServiceListHeader > TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="ListBox.ServiceList ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style Selector="Border.ServiceRowDivider">
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellBorderBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Padding" Value="8,4" />
+        </Style>
+        <Style Selector="Grid.ServiceListRow > TextBlock">
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style Selector="TextBlock.RuntimeActive">
+            <Setter Property="Foreground" Value="{DynamicResource RuntimeActiveBrush}" />
+        </Style>
+        <Style Selector="TextBlock.RuntimeInactive">
+            <Setter Property="Foreground" Value="{DynamicResource RuntimeInactiveBrush}" />
+        </Style>
+        <Style Selector="TextBox.DialogDetails">
+            <Setter Property="MaxHeight" Value="200" />
+        </Style>
+        <Style Selector="Border.AboutHeader">
+            <Setter Property="Padding" Value="24,14" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+        </Style>
+        <Style Selector="Border.AboutArtwork">
+            <Setter Property="Width" Value="210" />
+            <Setter Property="Height" Value="210" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="StackPanel.AboutDetails">
+            <Setter Property="Spacing" Value="12" />
+        </Style>
+        <Style Selector="TextBlock.AboutTitle">
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Border.AboutMetadata">
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <Style Selector="TextBlock.AboutMetadataLabel">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+    </Application.Styles>
+</Application>

@@ -1,0 +1,15 @@
+<local:DialogWindow xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:local="using:SysDPilot"
+              x:Class="SysDPilot.InputBox"
+              Title="Input" Width="420" SizeToContent="Height"
+              CanResize="False" WindowStartupLocation="CenterOwner">
+    <StackPanel Classes="DialogBody">
+        <TextBlock Name="lblMessage" TextWrapping="Wrap" />
+        <TextBox Name="edtValue" AutomationProperties.Name="Value" />
+        <StackPanel Classes="DialogButtons">
+            <Button Name="btnOk" Content="OK" IsDefault="True" />
+            <Button Name="btnCancel" Content="Cancel" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</local:DialogWindow>
